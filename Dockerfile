@@ -5,7 +5,7 @@
 
 # 1. Imagen base: Python 3.12 en su versión reducida («slim»)
 #    Pista: busca «python» en hub.docker.com; la etiqueta es 3.12-slim
-FROM ____
+FROM python:3.12-slim
 
 # Carpeta de trabajo dentro de la imagen
 WORKDIR /app
@@ -13,10 +13,10 @@ WORKDIR /app
 # 2. Primero SOLO las dependencias. Si requirements.txt no cambia,
 #    Docker reutiliza esta capa y el siguiente build tarda segundos.
 COPY requirements.txt .
-RUN ____
+RUN pip install --no-cache-dir -r requirements.txt
 
 # 3. Después, el resto del código de la carpeta
-COPY ____
+COPY . .
 
 # Que los print() y los logs salgan al momento (los veréis en Render)
 ENV PYTHONUNBUFFERED=1
@@ -27,4 +27,4 @@ ENV PORT=8000
 #    Pista: gunicorn --bind DIRECCIÓN:PUERTO --workers 1 --threads 8 app:app
 #    Forma: CMD ["sh", "-c", "exec gunicorn ..."]  (sh sustituye $PORT
 #    y exec hace que gunicorn pase a ser el PID 1)
-CMD ____
+CMD ["sh", "-c", "exec gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 8 app:app"]
