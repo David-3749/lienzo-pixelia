@@ -27,4 +27,4 @@ ENV PORT=8000
 #    Pista: gunicorn --bind DIRECCIÓN:PUERTO --workers 1 --threads 8 app:app
 #    Forma: CMD ["sh", "-c", "exec gunicorn ..."]  (sh sustituye $PORT
 #    y exec hace que gunicorn pase a ser el PID 1)
-CMD ["sh", "-c", "exec gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 8 app:app"]
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:8000 --workers 1 --threads 8 app:app"]
